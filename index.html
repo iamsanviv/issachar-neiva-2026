@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Issachar Neiva · Registro de nuevos</title>
+  <meta name="description" content="Registro en tiempo real de personas nuevas en Issachar Neiva.">
+  <meta name="theme-color" content="#0B1638">
+  <link rel="icon" href="assets/logo-issachar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero__logos">
+      <img src="assets/logo-asmich.png" alt="ASMICH · Asociación de Ministros Cristianos del Huila" class="logo-asmich">
+      <span class="hero__sep"></span>
+      <img src="assets/logo-issachar.png" alt="The Issachar Alliance" class="logo-issachar">
+    </div>
+    <h1 class="hero__title">
+      <span class="hero__issachar">ISSACHAR</span>
+      <span class="hero__neiva">Neiva</span>
+    </h1>
+    <p class="hero__badge">Registro de personas nuevas</p>
+  </header>
+
+  <!-- CONTADOR -->
+  <section class="counter container">
+    <div class="counter__main">
+      <div class="live" id="live"><span class="dot"></span><span id="liveText">Conectando…</span></div>
+      <p class="counter__label">Personas nuevas registradas</p>
+      <p class="counter__number" id="total">0</p>
+    </div>
+    <div class="counter__nights">
+      <div class="night">
+        <p class="night__label">Sábado 12</p>
+        <p class="night__value" id="nSabado">0</p>
+        <p class="night__sub">nuevos</p>
+      </div>
+      <div class="night">
+        <p class="night__label">Domingo 13</p>
+        <p class="night__value" id="nDomingo">0</p>
+        <p class="night__sub">nuevos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="form-wrap container" id="registrar">
+    <h2 class="section-title">Registrar persona nueva</h2>
+    <p class="section-hint">Se guarda al instante en la hoja de cálculo · <span id="nocheHoy"></span></p>
+
+    <form class="form" id="form" novalidate autocomplete="off">
+      <div class="field">
+        <label for="nombre">Nombre completo <b>*</b></label>
+        <input id="nombre" name="nombre" type="text" required>
+        <p class="err" data-for="nombre"></p>
+      </div>
+
+      <div class="field field--short">
+        <label for="edad">Edad <b>*</b></label>
+        <input id="edad" name="edad" type="number" inputmode="numeric" min="1" max="120" required>
+        <p class="err" data-for="edad"></p>
+      </div>
+
+      <div class="field">
+        <label for="telefono">Número de teléfono <span class="opt">(opcional)</span></label>
+        <input id="telefono" name="telefono" type="tel" inputmode="tel">
+        <p class="err" data-for="telefono"></p>
+      </div>
+
+      <div class="field" id="wrapTieneWa" hidden>
+        <span class="label">¿Este número tiene WhatsApp? <b>*</b></span>
+        <div class="choices">
+          <label><input type="radio" name="tieneWhatsapp" value="Sí"> Sí</label>
+          <label><input type="radio" name="tieneWhatsapp" value="No"> No</label>
+        </div>
+        <p class="err" data-for="tieneWhatsapp"></p>
+      </div>
+
+      <div class="field" id="wrapWhatsapp" hidden>
+        <label for="whatsapp">¿Cuál es tu número de WhatsApp? <span class="opt">(opcional)</span></label>
+        <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel">
+        <p class="err" data-for="whatsapp"></p>
+      </div>
+
+      <div class="dup" id="dup" hidden></div>
+
+      <div class="field">
+        <span class="label">¿Vives en Neiva? <b>*</b></span>
+        <div class="choices">
+          <label><input type="radio" name="viveNeiva" value="Sí"> Sí</label>
+          <label><input type="radio" name="viveNeiva" value="No"> No</label>
+        </div>
+        <p class="err" data-for="viveNeiva"></p>
+      </div>
+
+      <div class="field" id="wrapCiudad" hidden>
+        <label for="ciudad">¿En qué ciudad vives? <b>*</b></label>
+        <input id="ciudad" name="ciudad" type="text">
+        <p class="err" data-for="ciudad"></p>
+      </div>
+
+      <div class="field" id="wrapInvito">
+        <label for="invito">¿Quién te invitó a Issachar Neiva? <b>*</b></label>
+        <input id="invito" name="invito" type="text">
+        <p class="err" data-for="invito"></p>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="nadie" name="nadie"> Nadie me invitó
+      </label>
+
+      <div class="field" id="wrapMedio" hidden>
+        <span class="label">¿Cómo te enteraste de Issachar Neiva? <b>*</b></span>
+        <div class="choices">
+          <label><input type="radio" name="medio" value="Redes sociales"> Redes sociales</label>
+          <label><input type="radio" name="medio" value="Radio"> Radio</label>
+          <label><input type="radio" name="medio" value="En la calle"> En la calle</label>
+          <label><input type="radio" name="medio" value="Otro"> Otro</label>
+        </div>
+        <p class="err" data-for="medio"></p>
+      </div>
+
+      <div class="field" id="wrapOtro" hidden>
+        <label for="otro">¿Cuál? <b>*</b></label>
+        <input id="otro" name="otro" type="text">
+        <p class="err" data-for="otro"></p>
+      </div>
+
+      <button class="btn" id="submit" type="submit">Registrar</button>
+      <p class="form__status" id="formStatus" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ESTADÍSTICAS -->
+  <section class="stats container">
+    <article class="stat"><p class="stat__value" id="sNeiva">0%</p><p class="stat__label">Viven en Neiva</p></article>
+    <article class="stat"><p class="stat__value" id="sInvitados">0%</p><p class="stat__label">Llegaron invitados</p></article>
+    <article class="stat"><p class="stat__value" id="sEdad">–</p><p class="stat__label">Edad promedio</p></article>
+
+    <article class="panel">
+      <h3 class="panel__title">¿De dónde vienen?</h3>
+      <div class="bars" id="barsCiudad"></div>
+    </article>
+    <article class="panel">
+      <h3 class="panel__title">¿Cómo llegaron?</h3>
+      <div class="bars" id="barsMedio"></div>
+    </article>
+    <article class="panel panel--wide">
+      <h3 class="panel__title">¿Quién invitó a más personas?</h3>
+      <ol class="ranking" id="ranking"></ol>
+    </article>
+  </section>
+
+  <!-- LISTADO -->
+  <section class="list container">
+    <h2 class="section-title">Personas registradas</h2>
+    <input class="search" id="search" type="search" placeholder="Busca por nombre o teléfono…" autocomplete="off">
+    <div class="seg" id="filtros" role="group" aria-label="Filtrar por noche">
+      <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-f="Sábado" aria-pressed="false">Sábado</button>
+      <button type="button" data-f="Domingo" aria-pressed="false">Domingo</button>
+    </div>
+    <ol class="grid" id="grid" aria-live="polite"></ol>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+
+  <footer class="footer">
+    <img src="assets/logo-asmich.png" alt="ASMICH" class="footer__logo">
+    <img src="assets/logo-issachar.png" alt="The Issachar Alliance" class="footer__logo footer__logo--round">
+    <p>Issachar Neiva 2026 · ASMICH · The Issachar Alliance</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
